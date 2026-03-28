@@ -1,0 +1,741 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Structure Quiz Practice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #1f4e79;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1f4e79;
+        }
+
+        h3 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 16px;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 6px;
+            font-weight: 600;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: white;
+        }
+
+        textarea {
+            min-height: 90px;
+            font-family: Consolas, monospace;
+        }
+
+        .btn {
+            background: #1f4e79;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+
+            .btn:hover {
+                background: #163955;
+            }
+
+        .result {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .wrong {
+            color: red;
+        }
+
+        code, pre {
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 8px;
+            display: block;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .small {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .topic-tag {
+            display: inline-block;
+            background: #e8f1fb;
+            color: #1f4e79;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: #eef8ee;
+            border: 1px solid #b8dfb8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .matching-row {
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 12px;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+            .matching-row span {
+                font-weight: 500;
+            }
+
+            .matching-row select {
+                margin-top: 0;
+            }
+
+        .ordering-help {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .explanation-box {
+            margin-top: 10px;
+            background: #f7fbff;
+            border-left: 4px solid #1f4e79;
+            padding: 12px;
+            border-radius: 8px;
+            color: #1f2937;
+            line-height: 1.6;
+            font-weight: normal;
+        }
+
+        .answer-box {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: normal;
+            color: #333;
+        }
+
+        .mcq-option {
+            margin: 8px 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>C++ Data Structure Degree Year 2 Quiz Practice</h1>
+        <p>Matching • Ordering • Fill in the Blank • Partial Code</p>
+    </header>
+
+    <div class="container" id="quizContainer"></div>
+
+    <div class="container">
+        <div class="card">
+            <button class="btn" onclick="checkAnswers()">Check Answers</button>
+            <button class="btn" onclick="resetQuiz()">Reset</button>
+            <div id="finalScore" class="summary-box" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                topic: "Time Complexity",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "The time complexity of accessing an array element by index is:",
+                answer: "O(1)",
+                explanation: "Array indexing uses direct address calculation. Since the memory location can be found immediately using the index, the access time does not depend on the number of elements. Therefore, it is O(1), which means constant time."
+            },
+            {
+                topic: "Time Complexity",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "The worst-case time complexity of linear search is:",
+                answer: "O(n)",
+                explanation: "In linear search, you may need to check every element one by one until you find the target or reach the end. In the worst case, all n elements are checked, so the time complexity is O(n)."
+            },
+            {
+                topic: "Time Complexity",
+                level: "Hard",
+                type: "Fill in the blank",
+                question: "If one loop runs n times and an inner loop runs log n times, the total time complexity is:",
+                answer: "O(n log n)",
+                explanation: "When one operation of O(log n) is repeated n times, the total complexity is multiplied: O(n × log n) = O(n log n)."
+            },
+            {
+                topic: "Data Structures and Operations",
+                level: "Basic",
+                type: "Matching",
+                question: "Match the data structure to the correct characteristic.",
+                options: [
+                    "A. FIFO",
+                    "B. LIFO",
+                    "C. Dynamic nodes connected by pointers",
+                    "D. Fixed contiguous memory"
+                ],
+                pairs: [
+                    { left: "1. Array", answer: "D" },
+                    { left: "2. Stack", answer: "B" },
+                    { left: "3. Queue", answer: "A" },
+                    { left: "4. Linked List", answer: "C" }
+                ],
+                explanation: "Array stores elements in contiguous memory. Stack follows LIFO, meaning the last inserted item is removed first. Queue follows FIFO, meaning the first inserted item is removed first. Linked list stores nodes dynamically and connects them using pointers."
+            },
+            {
+                topic: "Data Structures and Operations",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "Insertion in a stack is called:",
+                answer: "push",
+                explanation: "In stack terminology, adding an element to the top is called push. Removing an element is called pop."
+            },
+            {
+                topic: "Data Structures and Operations",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "Deletion from a queue is called:",
+                answer: "dequeue",
+                explanation: "In a queue, insertion is enqueue and deletion is dequeue. The deletion happens from the front because queue follows FIFO."
+            },
+            {
+                topic: "Graph Algorithms",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "BFS stands for:",
+                answer: "Breadth-First Search",
+                explanation: "BFS means Breadth-First Search. It explores nodes level by level, visiting all neighbors first before moving deeper."
+            },
+            {
+                topic: "Graph Algorithms",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "DFS commonly uses a stack, while BFS commonly uses a:",
+                answer: "queue",
+                explanation: "DFS uses stack behavior because it goes deep first, while BFS uses a queue because it explores nodes in the order they are discovered."
+            },
+            {
+                topic: "Graph Algorithms",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "A graph consists of vertices and ________.",
+                answer: "edges",
+                explanation: "Vertices are the nodes in a graph, while edges are the connections between those nodes."
+            },
+            {
+                topic: "Graph Algorithms",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "In a graph, the points or nodes are called:",
+                answer: "vertices",
+                explanation: "The singular form is vertex and the plural form is vertices. These represent the individual nodes in a graph."
+            },
+            {
+                topic: "Graph Algorithms",
+                level: "Intermediate",
+                type: "Matching",
+                question: "Match the algorithm to its purpose.",
+                options: [
+                    "A. Minimum spanning tree",
+                    "B. Shortest path in unweighted graph",
+                    "C. Traverse deeply before backtracking",
+                    "D. Shortest path in weighted graph"
+                ],
+                pairs: [
+                    { left: "1. BFS", answer: "B" },
+                    { left: "2. DFS", answer: "C" },
+                    { left: "3. Dijkstra", answer: "D" },
+                    { left: "4. Prim", answer: "A" }
+                ],
+                explanation: "BFS finds shortest paths in unweighted graphs because it explores level by level. DFS goes as deep as possible before backtracking. Dijkstra finds shortest paths in weighted graphs with non-negative weights. Prim is used to construct a minimum spanning tree."
+            },
+            {
+                topic: "Graph Algorithms",
+                level: "Hard",
+                type: "Partial code",
+                question: "Complete the missing line in BFS:\n\nqueue<int> q;\nvisited[start] = true;\nq.push(start);\n\nwhile(!q.empty()) {\n    int node = q.front();\n    q.pop();\n\n    for(int neighbor : graph[node]) {\n        if(!visited[neighbor]) {\n            visited[neighbor] = true;\n            ________;\n        }\n    }\n}",
+                answer: "q.push(neighbor);",
+                explanation: "In BFS, once a neighboring node is discovered and marked visited, it must be inserted into the queue so it can be processed later in FIFO order."
+            },
+            {
+                topic: "Stack Application",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "Stack follows the ________ principle.",
+                answer: "LIFO",
+                explanation: "LIFO means Last In, First Out. The most recently inserted item is removed first."
+            },
+            {
+                topic: "Stack Application",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "For balanced parentheses, if the current character is '(' then we ________ it into the stack.",
+                answer: "push",
+                explanation: "When checking balanced parentheses, opening brackets are pushed into the stack. When a closing bracket appears, the matching opening bracket is popped."
+            },
+            {
+                topic: "Stack Application",
+                level: "Hard",
+                type: "Partial code",
+                question: "Complete the code:\n\nfor(char ch : expr) {\n    if(ch == '(') {\n        st.push(ch);\n    }\n    else if(ch == ')') {\n        if(st.empty()) {\n            return false;\n        }\n        ________;\n    }\n}\nreturn st.empty();",
+                answer: "st.pop();",
+                explanation: "When a closing bracket ')' is found and the stack is not empty, the top opening bracket must be removed. That is why st.pop(); is used."
+            },
+            {
+                topic: "Queue – Types and Concepts",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "Queue follows the ________ principle.",
+                answer: "FIFO",
+                explanation: "FIFO means First In, First Out. The earliest inserted item is removed first."
+            },
+            {
+                topic: "Queue – Types and Concepts",
+                level: "Basic",
+                type: "Matching",
+                question: "Match the queue type to description.",
+                options: [
+                    "A. Last position connects back to first",
+                    "B. Front and rear move in one direction only",
+                    "C. Elements served by priority",
+                    "D. Insert/delete at both ends"
+                ],
+                pairs: [
+                    { left: "1. Linear Queue", answer: "B" },
+                    { left: "2. Circular Queue", answer: "A" },
+                    { left: "3. Priority Queue", answer: "C" },
+                    { left: "4. Deque", answer: "D" }
+                ],
+                explanation: "A linear queue grows in one direction. A circular queue wraps around to reuse spaces. A priority queue serves items based on priority, not just arrival order. A deque allows insertion and deletion at both ends."
+            },
+            {
+                topic: "Queue – Types and Concepts",
+                level: "Hard",
+                type: "Fill in the blank",
+                question: "In a circular queue, rear is often updated using modulo to allow index ________.",
+                answer: "wrapping",
+                explanation: "Modulo is used so that when the rear reaches the last index, it wraps back to the beginning of the array. This is called wrapping around."
+            },
+            {
+                topic: "Tree – Terms, Definition, Concepts",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "The topmost node in a tree is called the:",
+                answer: "root",
+                explanation: "The root is the starting node of a tree. Every other node descends from it."
+            },
+            {
+                topic: "Tree – Terms, Definition, Concepts",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "A node with no children is called a:",
+                answer: "leaf",
+                explanation: "A leaf node is a node that does not have any child nodes."
+            },
+            {
+                topic: "Tree – Terms, Definition, Concepts",
+                level: "Intermediate",
+                type: "Matching",
+                question: "Match traversal to order.",
+                options: [
+                    "A. Left, Root, Right",
+                    "B. Left, Right, Root",
+                    "C. Root, Left, Right",
+                    "D. Visit level by level"
+                ],
+                pairs: [
+                    { left: "1. Preorder", answer: "C" },
+                    { left: "2. Inorder", answer: "A" },
+                    { left: "3. Postorder", answer: "B" },
+                    { left: "4. Level order", answer: "D" }
+                ],
+                explanation: "Preorder visits Root before subtrees. Inorder visits Left subtree, then Root, then Right subtree. Postorder visits subtrees first and Root last. Level order visits nodes level by level."
+            },
+            {
+                topic: "Tree – Terms, Definition, Concepts",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "In inorder traversal, the general order is ________, ________, ________.",
+                answer: "left, root, right",
+                explanation: "Inorder traversal visits the left subtree first, then the root node, and finally the right subtree."
+            },
+            {
+                topic: "Tree – Terms, Definition, Concepts",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "In preorder traversal, the general order is ________, ________, ________.",
+                answer: "root, left, right",
+                explanation: "Preorder traversal visits the root first, then the left subtree, and then the right subtree."
+            },
+            {
+                topic: "Tree – Terms, Definition, Concepts",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "In postorder traversal, the general order is ________, ________, ________.",
+                answer: "left, right, root",
+                explanation: "Postorder traversal visits both subtrees first and visits the root node last."
+            },
+            {
+                topic: "Tree – Terms, Definition, Concepts",
+                level: "Hard",
+                type: "Partial code",
+                question: "Complete inorder traversal:\n\nvoid inorder(Node* root) {\n    if(root != NULL) {\n        inorder(root->left);\n        cout << root->data << \" \";\n        ________;\n    }\n}",
+                answer: "inorder(root->right);",
+                explanation: "After visiting the left subtree and printing the root, inorder traversal must continue with the right subtree, so inorder(root->right); is required."
+            },
+            {
+                topic: "1D and 2D Array",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "Array indexing in C++ starts from:",
+                answer: "0",
+                explanation: "In C++, array indices begin at 0. So the first element is arr[0], the second is arr[1], and so on."
+            },
+            {
+                topic: "1D and 2D Array",
+                level: "Intermediate",
+                type: "Partial code",
+                question: "Complete the code to print all elements of a 1D array:\n\nint arr[5] = {10,20,30,40,50};\nfor(int i = 0; i < 5; i++) {\n    cout << ________ << \" \";\n}",
+                answer: "arr[i]",
+                explanation: "The variable i represents the current index in the loop. Therefore, arr[i] accesses each array element one by one."
+            },
+            {
+                topic: "1D and 2D Array",
+                level: "Intermediate",
+                type: "Partial code",
+                question: "Complete the nested loop to print a 2D array:\n\nfor(int i = 0; i < 2; i++) {\n    for(int j = 0; j < 3; j++) {\n        cout << matrix[____][____] << \" \";\n    }\n    cout << endl;\n}",
+                answer: "i,j",
+                explanation: "For a 2D array, i is usually the row index and j is the column index, so the correct access is matrix[i][j]."
+            },
+            {
+                topic: "Linked List",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "A linked list consists of nodes connected by:",
+                answer: "pointers",
+                explanation: "Unlike arrays, linked list elements are not stored in contiguous memory. Each node stores data and a pointer to the next node."
+            },
+            {
+                topic: "Linked List",
+                level: "Basic",
+                type: "Fill in the blank",
+                question: "The first node of a linked list is usually accessed through the:",
+                answer: "head",
+                explanation: "The head pointer stores the address of the first node in the linked list, making it the entry point for traversal."
+            },
+            {
+                topic: "Linked List",
+                level: "Intermediate",
+                type: "Ordering",
+                question: "Arrange the insertion-at-beginning steps in correct order.",
+                items: [
+                    "1. Update head to new node",
+                    "2. Create new node",
+                    "3. Set new node next to head"
+                ],
+                answer: "2,3,1",
+                explanation: "To insert at the beginning, first create the new node. Then point its next to the current head. Finally, move head to the new node."
+            },
+            {
+                topic: "Linked List",
+                level: "Intermediate",
+                type: "Partial code",
+                question: "Complete traversal code:\n\nNode* current = head;\nwhile(current != NULL) {\n    cout << current->data << \" \";\n    current = ________;\n}",
+                answer: "current->next",
+                explanation: "To move through a singly linked list, the traversal pointer must move to the next node by using current->next."
+            },
+            {
+                topic: "Linked List",
+                level: "Intermediate",
+                type: "Fill in the blank",
+                question: "The last node in a singly linked list points to:",
+                answer: "NULL",
+                explanation: "The last node does not point to any valid next node, so its next pointer stores NULL."
+            },
+            {
+                topic: "Linked List",
+                level: "Hard",
+                type: "Partial code",
+                question: "Complete insertion at end:\n\nNode* newNode = new Node;\nnewNode->data = value;\nnewNode->next = NULL;\n\nif(head == NULL) {\n    head = newNode;\n}\nelse {\n    Node* current = head;\n    while(current->next != NULL) {\n        current = current->next;\n    }\n    ________;\n}",
+                answer: "current->next = newNode;",
+                explanation: "After reaching the last node, the new node must be linked by making the current last node point to it."
+            },
+            {
+                topic: "Linked List",
+                level: "Hard",
+                type: "Partial code",
+                question: "Complete deletion at beginning:\n\nif(head != NULL) {\n    Node* temp = head;\n    head = head->next;\n    ________;\n}",
+                answer: "delete temp;",
+                explanation: "The first node is temporarily stored, head moves to the next node, and then the old first node must be deleted to free memory."
+            },
+            {
+                topic: "Mixed Practice",
+                level: "Intermediate",
+                type: "Matching",
+                question: "Match the use case to correct data structure.",
+                options: [
+                    "A. Stack",
+                    "B. Queue",
+                    "C. Tree",
+                    "D. Graph"
+                ],
+                pairs: [
+                    { left: "1. Browser back button", answer: "A" },
+                    { left: "2. Customer service line", answer: "B" },
+                    { left: "3. Family hierarchy", answer: "C" },
+                    { left: "4. Road map between cities", answer: "D" }
+                ],
+                explanation: "Browser back button behaves like a stack because the most recent page is returned first. Customer service line is a queue because the first customer is served first. Family hierarchy is naturally modeled as a tree. A road map with cities and connections is represented as a graph."
+            },
+            {
+                topic: "Mixed Practice",
+                level: "Hard",
+                type: "Ordering",
+                question: "Arrange linked list traversal steps in order.",
+                items: [
+                    "1. print current->data",
+                    "2. current = current->next",
+                    "3. current = head",
+                    "4. check current != NULL"
+                ],
+                answer: "3,4,1,2",
+                explanation: "Traversal begins by setting current to head. Then check that current is not NULL. If valid, print the data and move to the next node."
+            }
+        ];
+
+        const quizContainer = document.getElementById("quizContainer");
+
+        function renderQuiz() {
+            quizContainer.innerHTML = "";
+
+            quizData.forEach((q, index) => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                let inputHTML = "";
+
+                if (q.type === "Matching") {
+                    let optionsHTML = "";
+                    q.options.forEach(opt => {
+                        optionsHTML += `<div class="small">${opt}</div>`;
+                    });
+
+                    let pairsHTML = "";
+                    q.pairs.forEach((pair, pairIndex) => {
+                        pairsHTML += `
+                                <div class="matching-row">
+                                    <span>${pair.left}</span>
+                                    <select id="q${index}_pair${pairIndex}">
+                                        <option value="">-- Select --</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                    </select>
+                                </div>
+                            `;
+                    });
+
+                    inputHTML = `
+                            <pre>${q.question}</pre>
+                            <div style="margin-bottom:10px;">${optionsHTML}</div>
+                            ${pairsHTML}
+                        `;
+                }
+                else if (q.type === "Ordering") {
+                    let itemsHTML = "";
+                    q.items.forEach(item => {
+                        itemsHTML += `<div class="small">${item}</div>`;
+                    });
+
+                    inputHTML = `
+                            <pre>${q.question}</pre>
+                            <div style="margin-bottom:8px;">${itemsHTML}</div>
+                            <label for="q${index}">Enter order as numbers separated by commas:</label>
+                            <input type="text" id="q${index}" placeholder="Example: 2,3,1">
+                            <div class="ordering-help">Example format: 2,3,1</div>
+                        `;
+                }
+                else if (q.type === "Partial code") {
+                    inputHTML = `
+                            <pre>${q.question}</pre>
+                            <label for="q${index}">Your Answer:</label>
+                            <textarea id="q${index}" placeholder="Type the missing code here..."></textarea>
+                        `;
+                }
+                else {
+                    inputHTML = `
+                            <pre>${q.question}</pre>
+                            <label for="q${index}">Your Answer:</label>
+                            <input type="text" id="q${index}" placeholder="Type your answer here...">
+                        `;
+                }
+
+                card.innerHTML = `
+                        <div class="topic-tag">${q.topic} • ${q.level} • ${q.type}</div>
+                        <div class="question">
+                            <h3>Question ${index + 1}</h3>
+                            ${inputHTML}
+                            <div id="result${index}" class="result"></div>
+                        </div>
+                    `;
+
+                quizContainer.appendChild(card);
+            });
+        }
+
+        function normalize(str) {
+            return String(str)
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, "")
+                .replace(/;/g, ",");
+        }
+
+        function getMatchingUserAnswer(index, pairsLength) {
+            let result = [];
+            for (let i = 0; i < pairsLength; i++) {
+                const val = document.getElementById(`q${index}_pair${i}`).value;
+                result.push(`${i + 1}-${val}`);
+            }
+            return result.join(",");
+        }
+
+        function getMatchingCorrectAnswer(pairs) {
+            return pairs.map((pair, i) => `${i + 1}-${pair.answer}`).join(",");
+        }
+
+        function formatMatchingCorrectAnswer(pairs) {
+            return pairs.map((pair, i) => `${i + 1}-${pair.answer}`).join(", ");
+        }
+
+        function checkAnswers() {
+            let score = 0;
+
+            quizData.forEach((q, index) => {
+                const resultDiv = document.getElementById(`result${index}`);
+                let userAnswer = "";
+                let correctAnswer = "";
+
+                if (q.type === "Matching") {
+                    userAnswer = getMatchingUserAnswer(index, q.pairs.length);
+                    correctAnswer = getMatchingCorrectAnswer(q.pairs);
+                } else {
+                    userAnswer = document.getElementById(`q${index}`).value;
+                    correctAnswer = q.answer;
+                }
+
+                const isCorrect = normalize(userAnswer) === normalize(correctAnswer);
+
+                if (isCorrect) {
+                    score++;
+                    resultDiv.className = "result correct";
+                    resultDiv.innerHTML = `
+                            Correct ✅
+                            <div class="answer-box"><strong>Correct Answer:</strong> ${q.type === "Matching" ? formatMatchingCorrectAnswer(q.pairs) : q.answer}</div>
+                            <div class="explanation-box"><strong>Explanation:</strong> ${q.explanation}</div>
+                        `;
+                } else {
+                    resultDiv.className = "result wrong";
+                    resultDiv.innerHTML = `
+                            Wrong ❌
+                            <div class="answer-box"><strong>Correct Answer:</strong> ${q.type === "Matching" ? formatMatchingCorrectAnswer(q.pairs) : q.answer}</div>
+                            <div class="explanation-box"><strong>Explanation:</strong> ${q.explanation}</div>
+                        `;
+                }
+            });
+
+            const finalScore = document.getElementById("finalScore");
+            finalScore.style.display = "block";
+            finalScore.innerHTML = `
+                    <strong>Your Score: ${score} / ${quizData.length}</strong><br>
+                    Percentage: ${((score / quizData.length) * 100).toFixed(2)}%
+                `;
+        }
+
+        function resetQuiz() {
+            quizData.forEach((q, index) => {
+                const resultDiv = document.getElementById(`result${index}`);
+                resultDiv.innerHTML = "";
+                resultDiv.className = "result";
+
+                if (q.type === "Matching") {
+                    q.pairs.forEach((pair, pairIndex) => {
+                        document.getElementById(`q${index}_pair${pairIndex}`).value = "";
+                    });
+                } else {
+                    document.getElementById(`q${index}`).value = "";
+                }
+            });
+
+            const finalScore = document.getElementById("finalScore");
+            finalScore.style.display = "none";
+            finalScore.innerHTML = "";
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
